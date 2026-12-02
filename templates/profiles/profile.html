@@ -1,0 +1,60 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111318">
+  <meta name="description" content="Lester's profile.">
+  <title>{{ profile.name }} · Profile</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="Social home"><span class="brand-mark">f</span></a>
+    <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4 4"/></svg><input id="search" type="search" placeholder="Search" aria-label="Search"></label>
+    <nav class="topnav" aria-label="Main navigation">
+      <a href="#home" aria-label="Home" class="nav-icon"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7h-6v7H4a1 1 0 0 1-1-1z"/></svg></a>
+      <a href="#friends" aria-label="Friends" class="nav-icon"><svg viewBox="0 0 24 24"><path d="M16 20v-1.7a4.3 4.3 0 0 0-4.3-4.3H7.3A4.3 4.3 0 0 0 3 18.3V20m7-10a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm10 10v-1.5a4.1 4.1 0 0 0-3.1-4m-1.1-12a4 4 0 0 1 0 7.8"/></svg></a>
+      <a href="#memories" aria-label="Memories" class="nav-icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9" r="1.5"/><path d="m21 15-5-5L5 20"/></svg></a>
+    </nav>
+    <div class="top-actions"><button class="round-button" aria-label="Menu"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg></button><button class="round-button notification" aria-label="Notifications"><svg viewBox="0 0 24 24"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9m-8 12h4"/></svg><i></i></button><button class="mini-avatar" aria-label="Your account"><img src="{{ profile.profile_picture.url }}" alt=""></button></div>
+  </header>
+
+  <main id="home" class="page-wrap">
+    <section class="profile-card">
+      <div class="cover" role="img" aria-label="Dark abstract cover"><div class="cover-orb"></div></div>
+      <div class="identity">
+        <div class="portrait-wrap">
+          <img class="profile-photo" id="profilePhoto" src="{{ profile.profile_picture.url }}" alt="{{ profile.name }}'s profile portrait">
+          <form id="photoForm" class="photo-upload-form" action="{% url 'upload_profile_picture' %}" method="post" enctype="multipart/form-data">{% csrf_token %}
+            <button class="photo-action" id="uploadTrigger" type="button" aria-label="Change profile picture" title="Change profile picture"><svg viewBox="0 0 24 24"><path d="M4 8h3l1.5-2h7L17 8h3a1 1 0 0 1 1 1v9H3V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.3"/></svg></button>
+            <input id="photoInput" name="profile_picture" type="file" accept="image/*" hidden aria-label="Upload a profile picture">
+          </form>
+        </div>
+        <div class="identity-copy"><div class="name-line"><h1>{{ profile.name }}</h1></div><p class="bio">{{ profile.bio }}</p><div class="friends-line"><p><strong>842</strong> friends</p></div></div>
+        <div class="identity-actions"><button class="button button-primary" id="editButton"><svg viewBox="0 0 24 24"><path d="m14 5 5 5M4 20l4-.8L19 8a2.1 2.1 0 0 0-3-3L5 16z"/></svg><span>Edit profile</span></button><button class="button button-secondary" id="moreButton" aria-label="More profile options"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg></button></div>
+      </div>
+      <div class="profile-nav"><a class="tab active" href="#posts">Posts</a><a class="tab" href="#about">About</a><a class="tab" href="#photos">Photos</a><a class="tab" href="#friends">Friends</a><button class="tab-more" aria-label="More profile sections"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg></button></div>
+    </section>
+
+    <section class="content-grid" id="posts">
+      <aside class="left-column"><article class="panel intro-card" id="about"><div class="panel-heading"><h2>About</h2></div><p class="intro-quote">{{ profile.bio }}</p></article>
+        <article class="panel photos-card" id="photos"><div class="panel-heading"><div><h2>Photos</h2></div></div><div class="photo-grid"><div class="tile tile-one"><span>☁</span></div><div class="tile tile-two"><span>✳</span></div><div class="tile tile-three"><span>〰</span></div></div></article>
+      </aside>
+      <div class="right-column"><article class="panel composer"><div class="composer-top"><img class="small-avatar" src="{{ profile.profile_picture.url }}" alt=""><button id="composerTrigger">Write a post…</button></div><div class="composer-options"><button data-toast="Add a photo"><span class="composer-icon icon-photo">▧</span> Photo</button></div></article>
+      <div class="feed-heading"><h2>Posts</h2></div>
+      <article class="panel post-card"><div class="post-head"><img class="small-avatar" src="{{ profile.profile_picture.url }}" alt=""><div class="post-byline"><strong>{{ profile.name }} <span class="verified mini-verified"><svg viewBox="0 0 24 24"><path d="m12 2 2.4 2 3.1-.1 1.1 2.9 2.6 1.7-.7 3 .7 3-2.6 1.8-1.1 2.8-3.1-.1-2.4 2-2.4-2-3.1.1-1.1-2.8L2.8 14l.7-3-.7-3L5.4 6.3l1.1-2.9 3.1.1z"/><path class="check" d="m8.5 12 2.2 2.2 4.8-5"/></svg></span></strong><span>Today at 10:42 AM <i>·</i> <svg class="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18 15 15 0 0 1 0-18"/></svg></span></div><button class="quiet-icon post-more" aria-label="Post options"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg></button></div>
+      <p class="post-text">A sketch for today. ✦</p><div class="artwork"><img class="post-illustration" src="{% static 'media/room-sketch.png' %}" alt="High-contrast pencil sketch of three people together in a room"></div>
+      <div class="post-stats"><div class="reactions"><span class="reaction-like">♥</span><span class="reaction-star">✦</span><span class="reaction-smile">☺</span><span id="reactionCount">124</span></div><span><span id="commentCount">18</span> comments <span class="stat-space"></span> 6 shares</span></div><div class="post-actions"><button id="likeButton"><span class="action-like">♡</span> Like</button><button id="commentButton"><span class="action-comment">◷</span> Comment</button><button data-toast="Share options"><span class="action-share">↗</span> Share</button></div><div id="commentBox" class="comment-box" hidden><img class="small-avatar" src="{{ profile.profile_picture.url }}" alt=""><input id="commentInput" placeholder="Write a comment…" aria-label="Write a comment"><button id="sendComment">Post</button></div></article>
+      </div>
+    </section>
+    <div class="toast" id="toast" role="status" aria-live="polite">{% for message in messages %}{{ message }}{% endfor %}</div>
+    <dialog id="profileDialog"><form method="dialog"><button class="dialog-close" aria-label="Close">×</button><div class="dialog-symbol">✦</div><h2 id="dialogTitle">Edit profile</h2><label>Name <input id="nameInput" value="Lester" maxlength="40"></label><label>Bio <input id="bioInput" value="Illustrator" maxlength="100"></label><button class="button button-primary dialog-save" id="saveProfile" type="button">Save</button></form></dialog>
+  </main>
+  <script src="{% static 'js/app.js' %}" defer></script>
+</body>
+</html>
